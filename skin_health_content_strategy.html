@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dental Health — Content Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --mid: #5a6a7a;
+    --border: #dde3ea;
+    --bg: #ffffff;
+    --section-bg: #f7f9fb;
+    --teal: #1B6CA8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 56px 40px 100px; }
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 40px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .brand-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.1; color: var(--ink); max-width: 540px; }
+  h1 em { font-style: italic; color: var(--teal); }
+
+  .header-desc { font-size: 14px; color: var(--mid); margin-top: 12px; max-width: 420px; line-height: 1.7; }
+
+  .header-meta { text-align: right; font-size: 13px; color: var(--mid); line-height: 1.8; }
+  .header-meta .big-num { display: block; color: var(--ink); font-size: 2.2rem; font-family: 'DM Serif Display', serif; margin-bottom: 2px; line-height: 1; }
+  .header-meta .geo { color: var(--teal); font-weight: 600; font-size: 12px; letter-spacing: 0.06em; }
+
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  section { margin-bottom: 72px; }
+
+  /* BAR CHART */
+  .pillar-row { display: grid; grid-template-columns: 240px 1fr 80px; align-items: center; gap: 16px; margin-bottom: 6px; cursor: pointer; padding: 2px 0; }
+  .pillar-row:hover .pillar-name { color: var(--ink); }
+  .pillar-row:hover .bar-fill { filter: brightness(1.08); }
+  .pillar-name { font-size: 13.5px; font-weight: 500; color: var(--mid); transition: color 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none; }
+  .pillar-name.active { font-weight: 600; }
+  .bar-track { height: 32px; background: var(--section-bg); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 1.3s cubic-bezier(0.16,1,0.3,1), filter 0.2s; width: 0; display: flex; align-items: center; padding-left: 10px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.95); letter-spacing: 0.03em; white-space: nowrap; opacity: 0.88; }
+  .bar-vol { font-size: 12.5px; font-weight: 600; color: var(--mid); text-align: right; white-space: nowrap; }
+  .expand-caret { display: inline-block; margin-left: 6px; font-size: 10px; color: var(--mid); transition: transform 0.25s; }
+  .expand-caret.open { transform: rotate(90deg); }
+  .subtopics { margin-left: 256px; margin-bottom: 18px; display: none; animation: fadeDown 0.25s ease; }
+  .subtopics.open { display: block; }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+  .sub-grid { display: flex; flex-wrap: wrap; gap: 7px; padding: 8px 0 4px; }
+  .sub-chip { background: var(--section-bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--mid); display: flex; align-items: center; gap: 8px; transition: background 0.15s, border-color 0.15s; }
+  .sub-chip:hover { background: #eef1f5; border-color: #ccd3dc; color: var(--ink); }
+  .sub-vol { font-weight: 600; font-size: 11px; color: var(--ink); }
+
+  /* TREE CARDS */
+  .tree { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .tree-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; transition: transform 0.2s, box-shadow 0.2s; border-top: 3px solid; }
+  .tree-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+  .tree-card-title { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
+  .tree-card-vol { font-size: 11px; color: var(--mid); margin-bottom: 14px; font-weight: 500; }
+  .tree-sub-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .tree-sub-list li { font-size: 12px; color: var(--mid); display: flex; align-items: flex-start; gap: 6px; line-height: 1.4; }
+
+  /* BUBBLE */
+  .bubble-wrap { background: var(--section-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  #bubbleCanvas { display: block; width: 100%; }
+
+  /* MATRIX */
+  .matrix-outer { display: flex; align-items: stretch; gap: 10px; }
+  .y-axis-label { writing-mode: vertical-lr; transform: rotate(180deg); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); flex-shrink: 0; }
+  .matrix-inner { flex: 1; }
+  .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: var(--border); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .matrix-cell { background: var(--bg); padding: 22px; min-height: 190px; }
+  .matrix-cell-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .matrix-tag { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 500; margin: 3px; border: 1px solid; }
+  .matrix-note { font-size: 11px; color: var(--mid); margin-top: 12px; line-height: 1.6; }
+  .axis-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--mid); padding: 0 4px; font-weight: 500; }
+
+  /* CATEGORY TREE */
+  .cat-tree-intro { font-size: 14px; color: var(--mid); line-height: 1.75; max-width: 780px; margin-bottom: 32px; }
+  .tree-controls { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .tree-ctrl-btn { font-size: 11.5px; font-weight: 600; padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--bg); color: var(--mid); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+  .tree-ctrl-btn:hover, .tree-ctrl-btn.active { border-color: var(--teal); color: var(--teal); background: #f0f6fb; }
+  .ct-root { display: inline-flex; align-items: center; gap: 10px; background: var(--teal); color: #fff; font-family: 'DM Serif Display', serif; font-size: 1.05rem; padding: 12px 24px; border-radius: 8px; cursor: pointer; user-select: none; transition: filter 0.15s; }
+  .ct-root:hover { filter: brightness(1.1); }
+  .ct-root-caret { font-size: 12px; transition: transform 0.25s cubic-bezier(0.34,1.4,0.64,1); opacity: 0.8; }
+  .ct-root-caret.open { transform: rotate(90deg); }
+  .ct-level { position: relative; padding-left: 28px; margin-top: 0; }
+  .ct-level::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 16px; width: 1.5px; background: var(--border); }
+  .ct-node { position: relative; margin-top: 6px; }
+  .ct-node::before { content: ''; position: absolute; left: -16px; top: 17px; width: 16px; height: 1.5px; background: var(--border); }
+  .ct-node-header { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; padding: 7px 14px 7px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); transition: background 0.12s, border-color 0.12s, box-shadow 0.12s; max-width: 100%; }
+  .ct-node-header:hover { background: #f0f4f8; border-color: #c5cfd9; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .ct-node-header.open { font-weight: 600; }
+  .ct-color-bar { width: 4px; border-radius: 2px; align-self: stretch; min-height: 18px; flex-shrink: 0; }
+  .ct-node-label { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .ct-node-badge { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+  .ct-node-caret { font-size: 11px; color: var(--mid); transition: transform 0.2s; flex-shrink: 0; margin-left: 2px; }
+  .ct-node-caret.open { transform: rotate(90deg); }
+  .ct-leaf { position: relative; margin-top: 5px; }
+  .ct-leaf::before { content: ''; position: absolute; left: -16px; top: 14px; width: 16px; height: 1.5px; background: var(--border); }
+  .ct-leaf-inner { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 20px; background: var(--section-bg); border: 1px solid var(--border); font-size: 12px; color: var(--mid); transition: background 0.12s, color 0.12s; cursor: default; }
+  .ct-leaf-inner:hover { background: #eef1f5; color: var(--ink); }
+  .ct-leaf-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .ct-children { display: none; animation: ctFade 0.22s ease; }
+  .ct-children.open { display: block; }
+  @keyframes ctFade { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+
+  /* TAXONOMY */
+  .taxonomy-intro { font-size: 14px; color: var(--mid); line-height: 1.75; max-width: 780px; margin-bottom: 36px; }
+  .taxonomy-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .taxonomy-table thead tr { border-bottom: 2px solid var(--ink); }
+  .taxonomy-table thead th { text-align: left; padding: 10px 14px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--mid); }
+  .taxonomy-table thead th:first-child { padding-left: 0; }
+  .taxonomy-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .taxonomy-table tbody tr:hover { background: var(--section-bg); }
+  .taxonomy-table td { padding: 13px 14px; vertical-align: top; line-height: 1.55; }
+  .taxonomy-table td:first-child { padding-left: 0; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .taxonomy-table td:nth-child(2) { color: var(--mid); font-size: 12.5px; }
+  .intent-badge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: 0.03em; }
+  .intent-info  { background: #EBF4FF; color: #2563EB; }
+  .intent-nav   { background: #F0FDF4; color: #16A34A; }
+  .intent-trans { background: #FFF7ED; color: #C2410C; }
+  .intent-inv   { background: #F5F3FF; color: #7C3AED; }
+  .pillar-swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+  /* FOOTNOTE */
+  .footnote { font-size: 12px; color: var(--mid); line-height: 1.8; background: var(--section-bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px 22px; border-left: 3px solid var(--teal); }
+  .footnote strong { color: var(--ink); }
+
+  @media (max-width: 680px) {
+    .container { padding: 32px 20px 60px; }
+    .pillar-row { grid-template-columns: 140px 1fr 56px; }
+    .subtopics { margin-left: 0; }
+    .matrix-grid { grid-template-columns: 1fr; }
+    .matrix-outer { flex-direction: column; }
+    .y-axis-label { display: none; }
+    header { flex-direction: column; }
+    .header-meta { text-align: left; }
+    .taxonomy-table { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <div class="brand-tag">Content Strategy · Australia</div>
+      <h1>Dental Health<br><em>Search Opportunity</em></h1>
+      <p class="header-desc">Estimated monthly search volumes across dental health topic pillars, based on keyword research data. Click any bar to expand sub-topics.</p>
+    </div>
+    <div class="header-meta">
+      <span class="big-num">101.9K</span>
+      estimated monthly searches<br>across all dental health topics<br>
+      <span class="geo">Australia · 2025–26</span>
+    </div>
+  </header>
+
+  <!-- BAR CHART -->
+  <section>
+    <div class="section-label">Search Volume by Pillar</div>
+    <div id="barChart"></div>
+  </section>
+
+  <!-- HIERARCHY CARDS -->
+  <section>
+    <div class="section-label">Hierarchical Topic Map</div>
+    <div class="tree" id="treeCards"></div>
+  </section>
+
+  <!-- BUBBLE -->
+  <section>
+    <div class="section-label">Search Volume — Bubble View</div>
+    <div class="bubble-wrap">
+      <canvas id="bubbleCanvas" height="420"></canvas>
+    </div>
+  </section>
+
+  <!-- OPPORTUNITY MATRIX -->
+  <section>
+    <div class="section-label">Content Opportunity Matrix</div>
+    <div class="matrix-outer">
+      <span class="y-axis-label">Search Volume →</span>
+      <div class="matrix-inner">
+        <div class="matrix-grid">
+          <div class="matrix-cell">
+            <div class="matrix-cell-label" style="color:#B45309;border-color:#FDE68A;">High Volume · Lower Competition</div>
+            <span class="matrix-tag" style="color:#92400E;border-color:#FCD34D;background:#FFFBEB">Plaque & tartar removal</span>
+            <span class="matrix-tag" style="color:#92400E;border-color:#FCD34D;background:#FFFBEB">Dental cleaning cost</span>
+            <span class="matrix-tag" style="color:#92400E;border-color:#FCD34D;background:#FFFBEB">Deep cleaning teeth</span>
+            <span class="matrix-tag" style="color:#92400E;border-color:#FCD34D;background:#FFFBEB">Flossing techniques</span>
+            <span class="matrix-tag" style="color:#92400E;border-color:#FCD34D;background:#FFFBEB">How to brush correctly</span>
+            <span class="matrix-tag" style="color:#92400E;border-color:#FCD34D;background:#FFFBEB">Denture care</span>
+            <p class="matrix-note">Strong organic opportunity — prioritise condition-led and how-to content targeting these high-volume, underserved queries.</p>
+          </div>
+          <div class="matrix-cell">
+            <div class="matrix-cell-label" style="color:#B91C1C;border-color:#FECACA;">High Volume · High Competition</div>
+            <span class="matrix-tag" style="color:#991B1B;border-color:#FCA5A5;background:#FFF5F5">Teeth cleaning</span>
+            <span class="matrix-tag" style="color:#991B1B;border-color:#FCA5A5;background:#FFF5F5">Dental cleaning near me</span>
+            <span class="matrix-tag" style="color:#991B1B;border-color:#FCA5A5;background:#FFF5F5">Brushing teeth</span>
+            <span class="matrix-tag" style="color:#991B1B;border-color:#FCA5A5;background:#FFF5F5">Stain removal</span>
+            <span class="matrix-tag" style="color:#991B1B;border-color:#FCA5A5;background:#FFF5F5">Ultrasonic tooth cleaner</span>
+            <p class="matrix-note">Invest in authoritative, clinically accurate long-form content and strong local SEO. Depth and trustworthiness differentiate here.</p>
+          </div>
+          <div class="matrix-cell">
+            <div class="matrix-cell-label" style="color:#166534;border-color:#BBF7D0;">Low Volume · Low Competition</div>
+            <span class="matrix-tag" style="color:#14532D;border-color:#86EFAC;background:#F0FDF4">Airflow teeth cleaning</span>
+            <span class="matrix-tag" style="color:#14532D;border-color:#86EFAC;background:#F0FDF4">Laser dental cleaning</span>
+            <span class="matrix-tag" style="color:#14532D;border-color:#86EFAC;background:#F0FDF4">Dental polishing</span>
+            <span class="matrix-tag" style="color:#14532D;border-color:#86EFAC;background:#F0FDF4">Cavity cleaning</span>
+            <span class="matrix-tag" style="color:#14532D;border-color:#86EFAC;background:#F0FDF4">Veneer & bridge care</span>
+            <p class="matrix-note">Fast ranking wins with minimal effort. Ideal for building topical authority across specialist treatment categories.</p>
+          </div>
+          <div class="matrix-cell">
+            <div class="matrix-cell-label" style="color:#5B21B6;border-color:#DDD6FE;">Lower Volume · Growing Trend</div>
+            <span class="matrix-tag" style="color:#4C1D95;border-color:#C4B5FD;background:#F5F3FF">Food for healthy teeth</span>
+            <span class="matrix-tag" style="color:#4C1D95;border-color:#C4B5FD;background:#F5F3FF">Healthy gums guide</span>
+            <span class="matrix-tag" style="color:#4C1D95;border-color:#C4B5FD;background:#F5F3FF">Kids dental hygiene</span>
+            <span class="matrix-tag" style="color:#4C1D95;border-color:#C4B5FD;background:#F5F3FF">Night guard cleaning</span>
+            <span class="matrix-tag" style="color:#4C1D95;border-color:#C4B5FD;background:#F5F3FF">Gum disease prevention</span>
+            <p class="matrix-note">Editorial and preventative content. Builds brand authority in health-conscious, condition-prevention audiences.</p>
+          </div>
+        </div>
+        <div class="axis-labels">
+          <span>← Lower Competition</span>
+          <span>Higher Competition →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY TREE -->
+  <section>
+    <div class="section-label">Content Category Tree</div>
+    <p class="cat-tree-intro">
+      A hierarchical content structure for a dental health website, organised from root to article level. Click <strong>Dental Health</strong> to expand all pillars, then click any pillar or sub-category to drill down to individual article topics.
+    </p>
+    <div class="tree-controls">
+      <button class="tree-ctrl-btn" onclick="ctSetAll(true)">Expand All</button>
+      <button class="tree-ctrl-btn active" onclick="ctSetAll(false)">Collapse All</button>
+    </div>
+    <div id="categoryTree"></div>
+  </section>
+
+  <!-- CONTENT TAXONOMY -->
+  <section>
+    <div class="section-label">Content Taxonomy</div>
+    <p class="taxonomy-intro">
+      A structured framework for planning, tagging, and scaling dental health content. Each article should be assigned a <strong>Pillar</strong>, <strong>Content Type</strong>, <strong>Search Intent</strong>, and <strong>Audience Segment</strong> to enable consistent taxonomy across CMS, SEO, and editorial planning.
+    </p>
+
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:6px;color:var(--ink)">Dimension 1 — Content Type</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:20px;line-height:1.6">What form does the content take? This determines structure, word count, and editorial format.</p>
+    <table class="taxonomy-table" style="margin-bottom:48px;">
+      <thead><tr><th>Content Type</th><th>Description</th><th>Typical Length</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Condition Overview</td><td>Comprehensive explainer covering causes, symptoms, diagnosis, and treatment options for a specific dental condition.</td><td>1,500–2,500w</td><td>What is periodontal disease?, Understanding tooth decay, Gum disease explained</td></tr>
+        <tr><td>How-To Guide</td><td>Step-by-step practical instructions for dental hygiene tasks. Highly visual and structured for scanning.</td><td>700–1,400w</td><td>How to brush your teeth correctly, How to floss back teeth, How to clean dentures</td></tr>
+        <tr><td>Treatment & Procedure</td><td>Explains what a dental procedure involves, what to expect, recovery, and costs. Distinguishes GP dentist vs specialist.</td><td>1,000–2,000w</td><td>What is a deep dental clean?, Dental scaling and root planing, Airflow teeth cleaning</td></tr>
+        <tr><td>Cost Guide</td><td>Transparent, Australia-specific pricing information for dental treatments, including private, public, and health fund coverage.</td><td>800–1,400w</td><td>How much does a dental clean cost?, Deep cleaning teeth price, Is dental cleaning covered by Medicare?</td></tr>
+        <tr><td>Prevention & Care</td><td>Evidence-based guidance on daily routines, dietary habits, and lifestyle factors that protect dental health long-term.</td><td>800–1,400w</td><td>How to keep teeth healthy, Best foods for strong teeth, Preventing gum disease</td></tr>
+        <tr><td>When to See a Dentist</td><td>Decision-support content helping readers triage symptoms and know when home care is insufficient.</td><td>600–1,000w</td><td>When to see a dentist about bleeding gums, Signs you need a deep clean, Is tooth sensitivity serious?</td></tr>
+        <tr><td>Product & Tool Guide</td><td>Objective, clinically informed guides on dental hygiene products — toothbrushes, floss, mouthguards, whitening products.</td><td>700–1,200w</td><td>Electric vs manual toothbrush, Best toothpaste for sensitive teeth, How to choose a night guard</td></tr>
+        <tr><td>Living With</td><td>Empathetic content for people managing ongoing dental conditions or post-treatment recovery in daily life.</td><td>900–1,800w</td><td>Living with dentures, Managing dental anxiety, Life after periodontal treatment</td></tr>
+        <tr><td>Statistics & Data</td><td>Data-led content on the prevalence of dental conditions in Australia, risk factors, and health system trends.</td><td>800–1,500w</td><td>Tooth decay statistics in Australia, How common is gum disease?, Dental health by age group</td></tr>
+        <tr><td>Care Pathway Guide</td><td>Explains how the Australian dental health system works — from check-ups to specialist referrals and health fund claims.</td><td>900–1,600w</td><td>How to find a bulk-billing dentist, Dental care under Medicare CDBS, Seeing a periodontist in Australia</td></tr>
+      </tbody>
+    </table>
+
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:6px;color:var(--ink)">Dimension 2 — Search Intent</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:20px;line-height:1.6">Why is the user searching? Aligning content to intent is the strongest driver of organic performance.</p>
+    <table class="taxonomy-table" style="margin-bottom:48px;">
+      <thead><tr><th>Intent</th><th>User Goal</th><th>Signal Keywords</th><th>Best Content Types</th></tr></thead>
+      <tbody>
+        <tr><td><span class="intent-badge intent-info">Informational</span></td><td>Learn about a dental condition, treatment, or hygiene topic</td><td>what is, what causes, how does, why do, can you get, is it normal</td><td>Condition Overview, How-To Guide, Statistics</td></tr>
+        <tr><td><span class="intent-badge intent-nav">Navigational</span></td><td>Find a dentist, clinic, or specific dental service</td><td>dentist near me, dental clinic, bulk billing dentist, dental check up near me</td><td>Care Pathway Guide, When to See a Dentist</td></tr>
+        <tr><td><span class="intent-badge intent-trans">Transactional</span></td><td>Book an appointment, find pricing, or purchase a product</td><td>cost of, price, how much, covered by, book, buy, near me</td><td>Cost Guide, Care Pathway Guide, Product & Tool Guide</td></tr>
+        <tr><td><span class="intent-badge intent-inv">Investigational</span></td><td>Compare options or evaluate choices before deciding on a treatment or product</td><td>vs, best, difference between, which is better, should I, do I need</td><td>Treatment & Procedure, Product & Tool Guide, How-To Guide</td></tr>
+      </tbody>
+    </table>
+
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:6px;color:var(--ink)">Dimension 3 — Audience Segment</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:20px;line-height:1.6">Who is the primary reader? Content should be calibrated in language, empathy, and clinical depth accordingly.</p>
+    <table class="taxonomy-table" style="margin-bottom:48px;">
+      <thead><tr><th>Segment</th><th>Profile</th><th>Key Content Needs</th><th>Tone</th></tr></thead>
+      <tbody>
+        <tr><td>General Adult</td><td>Maintaining routine dental hygiene; may have mild concerns about costs or technique</td><td>How-to hygiene guides, cost information, dentist-finding tools</td><td>Friendly, practical, jargon-free</td></tr>
+        <tr><td>Condition Manager</td><td>Managing an ongoing dental condition (gum disease, dry mouth, bruxism)</td><td>Treatment options, managing symptoms, specialist pathways, living-with support</td><td>Empathetic, evidence-informed, solution-focused</td></tr>
+        <tr><td>Parent / Carer</td><td>Responsible for a child's dental health from infancy through adolescence</td><td>Baby teeth care, brushing age guides, school-age dental habits, fluoride safety</td><td>Reassuring, actionable, safety-conscious</td></tr>
+        <tr><td>Older Adults (55+)</td><td>Higher risk of tooth loss, gum recession, dry mouth, and denture use</td><td>Denture care, gum health, Medicare/CDBS pathways, age-related dental changes</td><td>Respectful, clear, Australian-system aware</td></tr>
+        <tr><td>Anxious Patient</td><td>Avoids dental visits due to fear or past negative experiences</td><td>What to expect at appointments, sedation options, gentle dentistry, anxiety management</td><td>Non-alarmist, calm, validating</td></tr>
+        <tr><td>Cost-Conscious Patient</td><td>Seeking affordable dental care, understanding health fund coverage, or delaying treatment</td><td>Cost breakdowns, bulk billing, health fund comparison, payment plans</td><td>Transparent, non-judgmental, empowering</td></tr>
+      </tbody>
+    </table>
+
+    <h2 style="font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:6px;color:var(--ink)">Dimension 4 — Pillar × Content Type Priority Matrix</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:20px;line-height:1.6">Which content types should be prioritised for each topic pillar, based on search intent patterns and audience readiness.</p>
+    <div style="overflow-x:auto;">
+      <table class="taxonomy-table" style="margin-bottom:0;">
+        <thead><tr><th>Pillar</th><th>Primary Content Types</th><th>Primary Intent</th><th>Priority</th></tr></thead>
+        <tbody id="pillarMatrixRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTNOTE -->
+  <div class="footnote">
+    <strong>Methodology:</strong> Search volumes are sourced directly from the Dental Health keyword research dataset (2,245 keywords, AU geography). Category and pillar volumes represent aggregated monthly search volumes across all keywords within each group. Priority tiers are assigned based on total pillar volume, content gap analysis, and audience readiness signals. All volumes should be validated against live keyword tools (SEMrush, Ahrefs) before finalising content briefs.
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA — sourced from Dental_Health_Data.xlsx
+// ═══════════════════════════════════════
+const pillars = [
+  {
+    id: 'cleaning-at-home', name: 'Teeth Cleaning at Home', vol: 17950, color: '#1B6CA8',
+    subtopics: [
+      { name: 'Plaque & tartar removal', vol: 14060 },
+      { name: 'Ultrasonic tooth cleaners', vol: 3600 },
+      { name: 'DIY deep cleaning', vol: 290 },
+    ],
+    subs: ['Plaque removal', 'Tartar removal', 'Ultrasonic cleaners', 'At-home deep clean', 'Scaling tools', 'Stain removal at home'],
+    primaryTypes: 'How-To Guide, Product & Tool Guide, Prevention', intent: 'Informational / Investigational', priority: 'Critical'
+  },
+  {
+    id: 'dental-cleaning', name: 'Dental Cleaning (Clinic)', vol: 10700, color: '#2A9D8F',
+    subtopics: [
+      { name: 'General dental cleaning', vol: 5300 },
+      { name: 'Check-up and clean', vol: 3400 },
+      { name: 'Dentist teeth cleaning', vol: 2000 },
+    ],
+    subs: ['Dental cleaning overview', 'Check-up & clean', 'Professional clean', 'Dental hygienist', 'What happens at a clean', 'How often to get a clean'],
+    primaryTypes: 'Treatment & Procedure, When to See a Dentist, Care Pathway', intent: 'Informational / Navigational', priority: 'Critical'
+  },
+  {
+    id: 'find-cleaning', name: 'Find Teeth Cleaning', vol: 9410, color: '#E76F51',
+    subtopics: [
+      { name: 'Dental cleaning near me', vol: 6500 },
+      { name: 'Cheap dental cleaning near me', vol: 1480 },
+      { name: 'Deep cleaning near me', vol: 980 },
+      { name: 'Walk-in & same day', vol: 450 },
+    ],
+    subs: ['Dentist near me', 'Bulk billing dentist', 'Cheap dental clean', 'Walk-in dental', 'Deep clean near me', 'Whitening & clean near me'],
+    primaryTypes: 'Care Pathway Guide, Cost Guide', intent: 'Navigational / Transactional', priority: 'Critical'
+  },
+  {
+    id: 'brushing', name: 'Tooth Brushing', vol: 9050, color: '#E9C46A',
+    subtopics: [
+      { name: 'How to brush teeth', vol: 7190 },
+      { name: 'Electric toothbrush technique', vol: 470 },
+      { name: 'Brushing with braces', vol: 560 },
+      { name: 'Tongue brushing', vol: 620 },
+    ],
+    subs: ['Brushing technique', 'Electric toothbrush guide', 'Brushing with braces', 'Tongue cleaning', 'How long to brush', 'Brushing with baking soda'],
+    primaryTypes: 'How-To Guide, Product & Tool Guide', intent: 'Informational', priority: 'Critical'
+  },
+  {
+    id: 'cleaning-cost', name: 'Teeth Cleaning Cost', vol: 8960, color: '#F4A261',
+    subtopics: [
+      { name: 'Dental cleaning cost', vol: 5500 },
+      { name: 'Deep cleaning cost', vol: 3460 },
+    ],
+    subs: ['Dental clean cost AU', 'Deep clean price', 'Check-up cost', 'Health fund cover', 'Medicare dental', 'Bulk billing dental'],
+    primaryTypes: 'Cost Guide, Care Pathway Guide', intent: 'Transactional / Informational', priority: 'Critical'
+  },
+  {
+    id: 'denture-cleaning', name: 'Denture & Appliance Cleaning', vol: 8900, color: '#6A0572',
+    subtopics: [
+      { name: 'Denture cleaning', vol: 4220 },
+      { name: 'Night & mouth guard cleaning', vol: 3350 },
+      { name: 'Retainer & aligner cleaning', vol: 1040 },
+      { name: 'Toothbrush cleaning', vol: 290 },
+    ],
+    subs: ['Cleaning dentures', 'False teeth care', 'Night guard cleaning', 'Mouth guard hygiene', 'Retainer cleaning', 'Aligner cleaning'],
+    primaryTypes: 'How-To Guide, Product & Tool Guide, Living With', intent: 'Informational', priority: 'High'
+  },
+  {
+    id: 'healthy-teeth', name: 'Healthy Teeth', vol: 8690, color: '#3A86FF',
+    subtopics: [
+      { name: 'General healthy teeth', vol: 5110 },
+      { name: 'Maintaining healthy teeth', vol: 1140 },
+      { name: 'Food for healthy teeth', vol: 1060 },
+      { name: 'Healthy whitening', vol: 530 },
+      { name: 'Healthy wisdom teeth', vol: 390 },
+      { name: 'Healthy yellow teeth', vol: 410 },
+    ],
+    subs: ['Keeping teeth healthy', 'Foods for strong teeth', 'Healthy whitening', 'Wisdom teeth health', 'Yellow teeth causes', 'Dental health tips'],
+    primaryTypes: 'Prevention & Care, Condition Overview, Statistics', intent: 'Informational', priority: 'High'
+  },
+  {
+    id: 'deep-cleaning', name: 'Deep Cleaning & Scaling', vol: 7390, color: '#D62828',
+    subtopics: [
+      { name: 'Deep cleaning', vol: 3490 },
+      { name: 'Deep root cleaning', vol: 1100 },
+      { name: 'Dental scaling', vol: 1010 },
+      { name: 'Deep scaling', vol: 790 },
+    ],
+    subs: ['Deep dental clean', 'Root planing', 'Scaling & root planing', 'Deep clean vs standard', 'Gum disease deep clean', 'Recovery after deep clean'],
+    primaryTypes: 'Treatment & Procedure, Cost Guide, When to See a Dentist', intent: 'Informational / Investigational', priority: 'High'
+  },
+  {
+    id: 'flossing', name: 'Flossing Teeth', vol: 7080, color: '#457B9D',
+    subtopics: [
+      { name: 'How to floss', vol: 5070 },
+      { name: 'Flossing technique', vol: 1140 },
+      { name: 'Flossing & bleeding gums', vol: 870 },
+    ],
+    subs: ['How to floss', 'Flossing back teeth', 'Floss before or after brushing', 'Why gums bleed when flossing', 'Water flosser vs floss', 'Flossing with braces'],
+    primaryTypes: 'How-To Guide, When to See a Dentist', intent: 'Informational', priority: 'High'
+  },
+  {
+    id: 'whitening', name: 'Teeth Cleaning & Whitening', vol: 5650, color: '#F72585',
+    subtopics: [
+      { name: 'Stain removal', vol: 4170 },
+      { name: 'Whitening with baking soda', vol: 820 },
+      { name: 'Teeth cleaning & whitening', vol: 660 },
+    ],
+    subs: ['Stain removal', 'Baking soda whitening', 'Professional whitening clean', 'Removing coffee stains', 'Whitening toothpaste', 'Whitening & cleaning combined'],
+    primaryTypes: 'How-To Guide, Product & Tool Guide, Treatment & Procedure', intent: 'Informational / Investigational', priority: 'High'
+  },
+  {
+    id: 'healthy-gums', name: 'Healthy Gums', vol: 2170, color: '#06D6A0',
+    subtopics: [
+      { name: 'Healthy gums overview', vol: 2170 },
+    ],
+    subs: ['Healthy teeth and gums', 'Is chewing gum healthy?', 'How to keep gums healthy', 'Gum health tips', 'Signs of healthy gums', 'Gum recession prevention'],
+    primaryTypes: 'Prevention & Care, Condition Overview, When to See a Dentist', intent: 'Informational', priority: 'Medium'
+  },
+  {
+    id: 'periodontal', name: 'Periodontal & Gum Cleaning', vol: 1800, color: '#7B2D8B',
+    subtopics: [
+      { name: 'Gum cleaning', vol: 1160 },
+      { name: 'Periodontal cleaning', vol: 640 },
+    ],
+    subs: ['Gum disease cleaning', 'Periodontal treatment', 'Gum line tooth decay', 'Periodontitis treatment AU', 'Gum cleaning procedure', 'Seeing a periodontist'],
+    primaryTypes: 'Condition Overview, Treatment & Procedure, Care Pathway', intent: 'Informational / Navigational', priority: 'Medium'
+  },
+  {
+    id: 'kids-dental', name: 'Kids Dental Hygiene', vol: 380, color: '#FB8500',
+    subtopics: [
+      { name: 'Brushing kids teeth', vol: 380 },
+    ],
+    subs: ['Baby teeth brushing', 'When to start brushing', 'Toddler teeth cleaning', 'First dentist visit', 'Kids fluoride toothpaste', 'CDBS child dental benefit'],
+    primaryTypes: 'How-To Guide, Prevention & Care, Care Pathway', intent: 'Informational', priority: 'Medium'
+  },
+];
+
+const priorityColors = { Critical: '#1B6CA8', High: '#2A9D8F', Medium: '#E76F51', Emerging: '#7B2D8B' };
+const maxVol = Math.max(...pillars.map(p => p.vol));
+
+function fmt(v) { return v >= 1000000 ? (v/1e6).toFixed(1)+'M' : v >= 1000 ? Math.round(v/1000)+'K' : String(v); }
+
+// BAR CHART
+const barContainer = document.getElementById('barChart');
+pillars.forEach(p => {
+  const row = document.createElement('div');
+  row.className = 'pillar-row';
+  const nameEl = document.createElement('div');
+  nameEl.className = 'pillar-name';
+  nameEl.innerHTML = `${p.name} <span class="expand-caret">›</span>`;
+  const track = document.createElement('div');
+  track.className = 'bar-track';
+  const fill = document.createElement('div');
+  fill.className = 'bar-fill';
+  fill.style.background = p.color;
+  fill.dataset.target = (p.vol / maxVol * 100) + '%';
+  fill.textContent = fmt(p.vol);
+  track.appendChild(fill);
+  const volEl = document.createElement('div');
+  volEl.className = 'bar-vol';
+  volEl.textContent = fmt(p.vol);
+  row.appendChild(nameEl); row.appendChild(track); row.appendChild(volEl);
+  barContainer.appendChild(row);
+  const subWrap = document.createElement('div');
+  subWrap.className = 'subtopics';
+  const subGrid = document.createElement('div');
+  subGrid.className = 'sub-grid';
+  p.subtopics.forEach(st => {
+    const chip = document.createElement('div');
+    chip.className = 'sub-chip';
+    chip.innerHTML = `${st.name} <span class="sub-vol">${fmt(st.vol)}</span>`;
+    subGrid.appendChild(chip);
+  });
+  subWrap.appendChild(subGrid);
+  barContainer.appendChild(subWrap);
+  row.addEventListener('click', () => {
+    const open = subWrap.classList.toggle('open');
+    nameEl.classList.toggle('active', open);
+    nameEl.querySelector('.expand-caret').classList.toggle('open', open);
+    nameEl.style.color = open ? p.color : '';
+  });
+});
+setTimeout(() => document.querySelectorAll('.bar-fill').forEach(el => el.style.width = el.dataset.target), 120);
+
+// TREE CARDS
+const treeContainer = document.getElementById('treeCards');
+pillars.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'tree-card';
+  card.style.borderTopColor = p.color;
+  card.innerHTML = `
+    <div class="tree-card-title">${p.name}</div>
+    <div class="tree-card-vol" style="color:${p.color}">~${fmt(p.vol)} / month</div>
+    <ul class="tree-sub-list">
+      ${p.subs.map(s => `<li><span style="color:${p.color};font-weight:700;margin-right:4px">›</span>${s}</li>`).join('')}
+    </ul>`;
+  treeContainer.appendChild(card);
+});
+
+// BUBBLE CANVAS
+const canvas = document.getElementById('bubbleCanvas');
+const ctx = canvas.getContext('2d');
+function drawBubbles() {
+  const W = canvas.offsetWidth, H = 420;
+  canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio; canvas.style.height = H + 'px';
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  ctx.fillStyle = '#f7f9fb'; ctx.fillRect(0, 0, W, H);
+  const maxR = Math.min(W * 0.1, 72), minR = 18;
+  const cols = Math.max(4, Math.floor(W / (maxR * 2.5)));
+  const bubbles = pillars.map((p, i) => {
+    const col = i % cols, row = Math.floor(i / cols), spacing = W / cols;
+    return { ...p, r: minR + (p.vol / maxVol) * (maxR - minR), x: spacing * col + spacing / 2, y: row * (maxR * 2.2 + 16) + (minR + (p.vol / maxVol) * (maxR - minR)) + 36 };
+  });
+  bubbles.forEach(b => {
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = b.color + '1A'; ctx.fill(); ctx.strokeStyle = b.color; ctx.lineWidth = 1.5; ctx.stroke();
+    const fs = Math.max(8.5, Math.min(12, b.r * 0.27));
+    ctx.font = `600 ${fs}px DM Sans,sans-serif`; ctx.fillStyle = '#1a1a2e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const words = b.name.split(' '), lh = fs * 1.3, h = Math.ceil(words.length / 2);
+    const l1 = words.slice(0, h).join(' '), l2 = words.slice(h).join(' ');
+    if (l2) { ctx.fillText(l1, b.x, b.y - lh / 2); ctx.fillText(l2, b.x, b.y + lh / 2); } else ctx.fillText(l1, b.x, b.y);
+    const vfs = Math.max(7.5, Math.min(10, b.r * 0.2));
+    ctx.font = `500 ${vfs}px DM Sans,sans-serif`; ctx.fillStyle = b.color;
+    ctx.fillText(fmt(b.vol), b.x, b.y + (l2 ? lh * 1.3 : lh * 0.85));
+  });
+  ctx.fillStyle = '#9aabb8'; ctx.font = '11px DM Sans,sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Bubble size = estimated monthly search volume (AU)', W / 2, H - 10);
+}
+drawBubbles();
+window.addEventListener('resize', () => setTimeout(drawBubbles, 80));
+
+// PILLAR MATRIX
+const tbody = document.getElementById('pillarMatrixRows');
+pillars.forEach(p => {
+  const tr = document.createElement('tr');
+  const pc = priorityColors[p.priority] || '#888';
+  tr.innerHTML = `
+    <td><span class="pillar-swatch" style="background:${p.color}"></span>${p.name}</td>
+    <td style="color:var(--mid);font-size:12.5px">${p.primaryTypes}</td>
+    <td><span class="intent-badge" style="background:${pc}18;color:${pc}">${p.intent}</span></td>
+    <td><span style="font-weight:700;color:${pc}">${p.priority}</span></td>`;
+  tbody.appendChild(tr);
+});
+
+// ═══════════════════════════════════════
+// CATEGORY TREE — based on Excel taxonomy
+// ═══════════════════════════════════════
+const categoryTree = {
+  label: 'Dental Health',
+  children: [
+    {
+      label: 'Teeth Cleaning',
+      color: '#1B6CA8',
+      children: [
+        {
+          label: 'Dental Cleaning (Clinic)',
+          color: '#1B6CA8',
+          badge: '10.7K/mo',
+          children: [
+            { label: 'What is a professional dental clean?' },
+            { label: 'What happens at a dental check-up and clean?' },
+            { label: 'How often should you get a dental clean?' },
+            { label: 'Dental hygienist vs dentist — who cleans your teeth?' },
+            { label: 'Scale and clean — what does it involve?' },
+          ]
+        },
+        {
+          label: 'Deep Cleaning & Scaling',
+          color: '#1B6CA8',
+          badge: '7.4K/mo',
+          children: [
+            { label: 'What is a deep dental clean?' },
+            { label: 'Deep cleaning vs standard clean — what\'s the difference?' },
+            { label: 'Dental scaling and root planing explained' },
+            { label: 'Deep root cleaning — when is it needed?' },
+            { label: 'What to expect after a deep dental clean' },
+            { label: 'How many sessions does deep cleaning take?' },
+          ]
+        },
+        {
+          label: 'Periodontal & Gum Cleaning',
+          color: '#1B6CA8',
+          badge: '1.8K/mo',
+          children: [
+            { label: 'What is periodontal cleaning?' },
+            { label: 'Gum cleaning at the dentist — what happens?' },
+            { label: 'Tooth decay at the gum line — causes and treatment' },
+            { label: 'Periodontitis cleaning procedure explained' },
+            { label: 'Seeing a periodontist in Australia' },
+          ]
+        },
+        {
+          label: 'Dental Polishing',
+          color: '#1B6CA8',
+          badge: '210/mo',
+          children: [
+            { label: 'What is dental polishing?' },
+            { label: 'Dental cleaning and polishing — what\'s included?' },
+            { label: 'How much does dental polishing cost?' },
+          ]
+        },
+        {
+          label: 'Laser Dental Cleaning',
+          color: '#1B6CA8',
+          badge: '210/mo',
+          children: [
+            { label: 'What is laser teeth cleaning?' },
+            { label: 'Laser dental cleaning vs traditional cleaning' },
+            { label: 'How much does laser teeth cleaning cost?' },
+            { label: 'Finding laser dental cleaning near me' },
+          ]
+        },
+        {
+          label: 'Airflow Teeth Cleaning',
+          color: '#1B6CA8',
+          badge: '730/mo',
+          children: [
+            { label: 'What is airflow teeth cleaning?' },
+            { label: 'Airflow dental — how does it work?' },
+            { label: 'Airflow vs standard clean — which is better?' },
+            { label: 'Airflow cleaning cost in Australia' },
+          ]
+        },
+        {
+          label: 'Teeth Cleaning Cost',
+          color: '#1B6CA8',
+          badge: '9K/mo',
+          children: [
+            { label: 'How much does a dental clean cost in Australia?' },
+            { label: 'Dental check-up and clean cost guide' },
+            { label: 'Deep cleaning teeth cost — what to expect' },
+            { label: 'Is dental cleaning covered by private health insurance?' },
+            { label: 'How to get a cheap dental clean near me' },
+            { label: 'Medicare bulk billing for dental — who qualifies?' },
+          ]
+        },
+        {
+          label: 'Find a Dental Clean',
+          color: '#1B6CA8',
+          badge: '9.4K/mo',
+          children: [
+            { label: 'How to find a dentist near me for a clean' },
+            { label: 'Cheap dental cleaning near me — AU guide' },
+            { label: 'Walk-in and same-day dental clean near me' },
+            { label: 'Deep cleaning near me — how to find and book' },
+            { label: 'Whitening and cleaning near me' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Teeth Cleaning at Home',
+      color: '#2A9D8F',
+      children: [
+        {
+          label: 'Plaque & Tartar Removal',
+          color: '#2A9D8F',
+          badge: '14.1K/mo',
+          children: [
+            { label: 'How to remove tartar from teeth at home' },
+            { label: 'How to remove plaque from teeth effectively' },
+            { label: 'What causes tartar buildup on teeth?' },
+            { label: 'Tartar vs plaque — what\'s the difference?' },
+            { label: 'Best tools for at-home tartar removal' },
+            { label: 'Can you remove tartar without a dentist?' },
+          ]
+        },
+        {
+          label: 'Ultrasonic & Electric Cleaners',
+          color: '#2A9D8F',
+          badge: '3.6K/mo',
+          children: [
+            { label: 'Best ultrasonic tooth cleaners — AU buyer\'s guide' },
+            { label: 'Sonic vs ultrasonic tooth cleaner — which to choose?' },
+            { label: 'Are home ultrasonic cleaners safe to use?' },
+            { label: 'How to use an ultrasonic dental cleaner at home' },
+          ]
+        },
+        {
+          label: 'Stain Removal',
+          color: '#2A9D8F',
+          badge: '4.2K/mo',
+          children: [
+            { label: 'How to remove stains from teeth at home' },
+            { label: 'Why are my teeth staining? Common causes' },
+            { label: 'How to remove coffee and tea stains from teeth' },
+            { label: 'Teeth stain removal — professional vs at-home options' },
+          ]
+        },
+        {
+          label: 'Whitening with Baking Soda',
+          color: '#2A9D8F',
+          badge: '820/mo',
+          children: [
+            { label: 'Does baking soda whiten teeth? What the evidence says' },
+            { label: 'How to brush teeth with baking soda safely' },
+            { label: 'Baking soda vs whitening toothpaste' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Tooth Brushing',
+      color: '#E76F51',
+      children: [
+        {
+          label: 'How to Brush Teeth',
+          color: '#E76F51',
+          badge: '7.2K/mo',
+          children: [
+            { label: 'How to brush your teeth correctly — step by step' },
+            { label: 'How long should you brush your teeth?' },
+            { label: 'How to clean teeth properly — common mistakes' },
+            { label: 'How to brush your tongue' },
+            { label: 'Best time to brush teeth — morning or night?' },
+          ]
+        },
+        {
+          label: 'Electric Toothbrush',
+          color: '#E76F51',
+          badge: '470/mo',
+          children: [
+            { label: 'How to use an electric toothbrush correctly' },
+            { label: 'Electric toothbrush vs manual — which is better?' },
+            { label: 'Best electric toothbrushes in Australia' },
+            { label: 'How to clean an electric toothbrush head' },
+          ]
+        },
+        {
+          label: 'Brushing with Braces',
+          color: '#E76F51',
+          badge: '560/mo',
+          children: [
+            { label: 'How to brush teeth with braces — full guide' },
+            { label: 'Best toothbrush for braces wearers' },
+            { label: 'How to floss with braces' },
+            { label: 'Interdental brushes for braces — how to use them' },
+          ]
+        },
+        {
+          label: 'Kids Tooth Brushing',
+          color: '#E76F51',
+          badge: '380/mo',
+          children: [
+            { label: 'How to clean a baby\'s teeth — age by age guide' },
+            { label: 'When should children start brushing their own teeth?' },
+            { label: 'Best toothpaste for babies and toddlers' },
+            { label: 'How to make tooth brushing fun for kids' },
+            { label: 'Children\'s dental care under the CDBS' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Flossing Teeth',
+      color: '#457B9D',
+      children: [
+        {
+          label: 'Flossing Technique',
+          color: '#457B9D',
+          badge: '7.1K/mo',
+          children: [
+            { label: 'How to floss teeth correctly — step by step' },
+            { label: 'How to floss back teeth effectively' },
+            { label: 'Should you floss before or after brushing?' },
+            { label: 'How often should you floss?' },
+            { label: 'Water flosser vs string floss — pros and cons' },
+          ]
+        },
+        {
+          label: 'Flossing Issues',
+          color: '#457B9D',
+          children: [
+            { label: 'Why do my gums bleed when I floss?' },
+            { label: 'Is it normal for gums to bleed when flossing?' },
+            { label: 'How to stop bleeding gums when flossing' },
+            { label: 'Flossing with sensitive gums — tips and products' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Denture & Appliance Cleaning',
+      color: '#6A0572',
+      children: [
+        {
+          label: 'Denture Cleaning',
+          color: '#6A0572',
+          badge: '4.2K/mo',
+          children: [
+            { label: 'How to clean dentures — daily routine guide' },
+            { label: 'Best denture cleaning products in Australia' },
+            { label: 'How to remove stains from false teeth' },
+            { label: 'Can you sleep with dentures in?' },
+            { label: 'How to store dentures overnight' },
+          ]
+        },
+        {
+          label: 'Night & Mouth Guard Cleaning',
+          color: '#6A0572',
+          badge: '3.4K/mo',
+          children: [
+            { label: 'How to clean a night guard or mouth guard' },
+            { label: 'How often should you clean a mouth guard?' },
+            { label: 'Best products for cleaning a night guard' },
+            { label: 'Why does my mouth guard smell? Causes and fixes' },
+          ]
+        },
+        {
+          label: 'Retainer & Aligner Cleaning',
+          color: '#6A0572',
+          badge: '1K/mo',
+          children: [
+            { label: 'How to clean a retainer — best methods' },
+            { label: 'How to clean Invisalign aligners' },
+            { label: 'Can you use toothpaste to clean a retainer?' },
+            { label: 'How to remove plaque from a retainer' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Healthy Teeth & Care',
+      color: '#3A86FF',
+      children: [
+        {
+          label: 'Healthy Teeth',
+          color: '#3A86FF',
+          badge: '8.7K/mo',
+          children: [
+            { label: 'How to keep your teeth healthy — complete guide' },
+            { label: 'What do healthy teeth look like?' },
+            { label: 'Daily habits for stronger, healthier teeth' },
+            { label: 'Healthy wisdom teeth — signs and what to expect' },
+            { label: 'Why are my teeth yellow? Is it normal?' },
+            { label: 'Dental health statistics in Australia' },
+          ]
+        },
+        {
+          label: 'Food for Healthy Teeth',
+          color: '#3A86FF',
+          badge: '1.1K/mo',
+          children: [
+            { label: 'Best foods for healthy teeth and gums' },
+            { label: 'Foods that damage your teeth — what to limit' },
+            { label: 'Does sugar really cause tooth decay?' },
+            { label: 'Calcium, fluoride and teeth — what you need to know' },
+          ]
+        },
+        {
+          label: 'Teeth Cleaning & Whitening',
+          color: '#3A86FF',
+          badge: '5.7K/mo',
+          children: [
+            { label: 'Teeth cleaning and whitening — can you combine them?' },
+            { label: 'Healthy whitening options — what\'s safe?' },
+            { label: 'Whitening toothpaste — does it actually work?' },
+            { label: 'Professional teeth whitening at the dentist' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Healthy Gums',
+      color: '#06D6A0',
+      children: [
+        {
+          label: 'Gum Health',
+          color: '#06D6A0',
+          badge: '2.2K/mo',
+          children: [
+            { label: 'What do healthy gums look like?' },
+            { label: 'How to keep your gums healthy' },
+            { label: 'Is chewing gum good or bad for teeth?' },
+            { label: 'Early signs of gum disease — what to look for' },
+            { label: 'How to reverse early gum disease at home' },
+            { label: 'Healthy teeth and gums — a combined care guide' },
+          ]
+        },
+        {
+          label: 'Gum Disease Prevention',
+          color: '#06D6A0',
+          children: [
+            { label: 'What causes gum disease?' },
+            { label: 'Gingivitis vs periodontitis — what\'s the difference?' },
+            { label: 'How to prevent gum disease — daily habits' },
+            { label: 'Gum recession — causes, prevention and treatment' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Cavity Cleaning',
+      color: '#D62828',
+      children: [
+        {
+          label: 'Cavity Care',
+          color: '#D62828',
+          badge: '350/mo',
+          children: [
+            { label: 'What is a cavity? Causes and stages explained' },
+            { label: 'How to clean teeth that have a cavity' },
+            { label: 'Can you treat a cavity at home?' },
+            { label: 'Cavity cleaning at the dentist — what to expect' },
+            { label: 'How to look after a broken tooth until your appointment' },
+          ]
+        },
+      ]
+    },
+    {
+      label: 'Veneers, Bridges & Implants',
+      color: '#E9C46A',
+      children: [
+        {
+          label: 'Dental Appliance Care',
+          color: '#E9C46A',
+          badge: '230/mo',
+          children: [
+            { label: 'How to clean dental veneers' },
+            { label: 'How to clean a dental bridge at home' },
+            { label: 'Dental implant cleaning and care guide' },
+            { label: 'Dental X-rays — what they show and when you need them' },
+            { label: 'How to care for your teeth after restorative work' },
+          ]
+        },
+      ]
+    },
+  ]
+};
+
+function buildTreeV2(node, container, depth, inheritedColor) {
+  const color = node.color || inheritedColor || '#5a6a7a';
+  if (depth === 0) {
+    const root = document.createElement('div');
+    const rootBtn = document.createElement('div');
+    rootBtn.className = 'ct-root';
+    rootBtn.innerHTML = `${node.label} <span class="ct-root-caret open">›</span>`;
+    const rootChildren = document.createElement('div');
+    rootChildren.className = 'ct-level ct-children open';
+    rootBtn.addEventListener('click', () => {
+      const open = rootChildren.classList.toggle('open');
+      rootBtn.querySelector('.ct-root-caret').classList.toggle('open', open);
+    });
+    root.appendChild(rootBtn);
+    root.appendChild(rootChildren);
+    container.appendChild(root);
+    node.children.forEach(child => buildTreeV2(child, rootChildren, 1, color));
+    return;
+  }
+  if (!node.children || node.children.length === 0) {
+    const leaf = document.createElement('div');
+    leaf.className = 'ct-leaf';
+    leaf.innerHTML = `<div class="ct-leaf-inner"><span class="ct-leaf-dot" style="background:${color}25;border:1.5px solid ${color}70"></span>${node.label}</div>`;
+    container.appendChild(leaf);
+    return;
+  }
+  const nodeEl = document.createElement('div');
+  nodeEl.className = 'ct-node';
+  const header = document.createElement('div');
+  header.className = 'ct-node-header open';
+  const colorBar = document.createElement('div');
+  colorBar.className = 'ct-color-bar';
+  colorBar.style.background = color;
+  header.appendChild(colorBar);
+  const labelEl = document.createElement('span');
+  labelEl.className = 'ct-node-label';
+  if (depth === 1) labelEl.style.fontWeight = '600';
+  labelEl.textContent = node.label;
+  header.appendChild(labelEl);
+  if (node.badge) {
+    const badge = document.createElement('span');
+    badge.className = 'ct-node-badge';
+    badge.style.cssText = `background:${color}18;color:${color}`;
+    badge.textContent = node.badge;
+    header.appendChild(badge);
+  }
+  const caret = document.createElement('span');
+  caret.className = 'ct-node-caret open';
+  caret.textContent = '›';
+  header.appendChild(caret);
+  const children = document.createElement('div');
+  children.className = 'ct-level ct-children open';
+  header.addEventListener('click', () => {
+    const open = children.classList.toggle('open');
+    caret.classList.toggle('open', open);
+    header.classList.toggle('open', open);
+  });
+  nodeEl.appendChild(header);
+  nodeEl.appendChild(children);
+  container.appendChild(nodeEl);
+  node.children.forEach(child => buildTreeV2(child, children, depth + 1, color));
+}
+
+buildTreeV2(categoryTree, document.getElementById('categoryTree'), 0, null);
+setTimeout(() => ctSetAll(false), 0);
+
+function ctSetAll(open) {
+  document.querySelectorAll('.ct-children').forEach(el => el.classList.toggle('open', open));
+  document.querySelectorAll('.ct-node-caret').forEach(el => el.classList.toggle('open', open));
+  document.querySelectorAll('.ct-root-caret').forEach(el => el.classList.toggle('open', open));
+  document.querySelectorAll('.ct-node-header').forEach(el => el.classList.toggle('open', open));
+  document.querySelectorAll('.tree-ctrl-btn').forEach((b, i) => b.classList.toggle('active', open ? i === 0 : i === 1));
+}
+</script>
+</body>
+</html>
